@@ -144,7 +144,10 @@ class MasonryClass extends React.Component {
   }
 
   renderColumns() {
-    const {gutter, itemTag, itemStyle} = this.props
+    const {gutter, itemTag, itemStyle, columnsCount} = this.props
+    const gap = gutter === "0" ? "0px" : gutter
+    const gaps = columnsCount - 1
+    const width = `calc((100% - ${gap} * ${gaps}) / ${columnsCount})`
     return this.state.columns
       .filter((column) => column.length > 0)
       .map((column, i) =>
@@ -157,8 +160,8 @@ class MasonryClass extends React.Component {
               flexDirection: "column",
               justifyContent: "flex-start",
               alignContent: "stretch",
-              flex: 1,
-              width: 0,
+              flex: "none",
+              width,
               gap: gutter,
               ...itemStyle,
             },
