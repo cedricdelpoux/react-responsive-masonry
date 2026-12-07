@@ -63,6 +63,46 @@ describe("Masonry", () => {
     wrapper.unmount()
   })
 
+  const findColumns = (wrapper) =>
+    wrapper
+      .find("div")
+      .filterWhere(
+        (node) => (node.prop("style") || {}).flexDirection === "column"
+      )
+
+  it("keeps each column at its own width when there are fewer children than columnsCount", () => {
+    const wrapper = mount(
+      <Masonry columnsCount={3}>
+        <div>{content}</div>
+      </Masonry>
+    )
+
+    const columns = findColumns(wrapper)
+    expect(columns).toHaveLength(1)
+    expect(columns.first().prop("style")).toMatchObject({
+      flex: "none",
+      width: "calc((100% - 0px * 2) / 3)",
+    })
+    wrapper.unmount()
+  })
+
+  it("accounts for the gutter in the column width", () => {
+    const wrapper = mount(
+      <Masonry columnsCount={3} gutter="20px">
+        <div>{content}</div>
+        <div>{content}</div>
+        <div>{content}</div>
+      </Masonry>
+    )
+
+    const columns = findColumns(wrapper)
+    expect(columns).toHaveLength(3)
+    columns.forEach((column) => {
+      expect(column.prop("style").width).toBe("calc((100% - 20px * 2) / 3)")
+    })
+    wrapper.unmount()
+  })
+
   describe("height distribution", () => {
     const children = [
       <span key="a" data-height="100">
