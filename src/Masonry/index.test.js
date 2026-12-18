@@ -103,6 +103,20 @@ describe("Masonry", () => {
     wrapper.unmount()
   })
 
+  it("keeps a padding from itemStyle inside the column width", () => {
+    const wrapper = mount(
+      <Masonry columnsCount={3} itemStyle={{padding: "12px"}}>
+        <div>{content}</div>
+      </Masonry>
+    )
+
+    expect(findColumns(wrapper).first().prop("style")).toMatchObject({
+      boxSizing: "border-box",
+      padding: "12px",
+    })
+    wrapper.unmount()
+  })
+
   describe("height distribution", () => {
     const children = [
       <span key="a" data-height="100">
