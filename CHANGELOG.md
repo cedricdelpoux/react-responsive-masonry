@@ -1,3 +1,7 @@
+# Unreleased
+
+-   Fixed: columns stretching across the whole row when there are fewer children than `columnsCount`. They now keep their width and are centered, as asked in #16. Pass `itemStyle={{flex: 1, width: 0}}` to stretch them again (#160) by @bra31k
+
 # 2.9.0 - 2026-09-18
 
 -   Fixed: height-balanced columns never rendering on the very first mount, only after a later update (#26)

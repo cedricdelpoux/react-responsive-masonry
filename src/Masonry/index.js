@@ -162,6 +162,8 @@ class MasonryClass extends React.Component {
               alignContent: "stretch",
               flex: "none",
               width,
+              // Keeps a padding or border from itemStyle inside the fixed width.
+              boxSizing: "border-box",
               gap: gutter,
               ...itemStyle,
             },

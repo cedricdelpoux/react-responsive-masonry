@@ -77,6 +77,23 @@ class MyWrapper extends Component {
 }
 ```
 
+### Fewer children than columns
+
+Each column keeps its own width, even when there are fewer children than
+`columnsCount`, and the filled columns are centered. Pass a `justifyContent`
+in `style` to align them differently:
+
+```js
+<Masonry columnsCount={3} style={{justifyContent: "flex-start"}}>
+```
+
+To stretch the filled columns across the whole row instead, let them grow
+through `itemStyle`:
+
+```js
+<Masonry columnsCount={3} itemStyle={{flex: 1, width: 0}}>
+```
+
 ## Props
 
 ### Masonry component
