@@ -1,4 +1,4 @@
-# Unreleased
+# 2.9.1 - 2026-12-18
 
 -   Fixed: columns stretching across the whole row when there are fewer children than `columnsCount`. They now keep their width and are centered, as asked in #16. Pass `itemStyle={{flex: 1, width: 0}}` to stretch them again (#160) by @bra31k
 
